@@ -207,6 +207,18 @@
   :config
   ;; Configure C/C++ server
   (add-to-list 'eglot-server-programs '((c-mode c-ts-mode c++-mode c++-ts-mode) . ("clangd")))
+  ;; Configure JS/TS server (tsgo)
+  (add-to-list 'eglot-server-programs
+               '((js-mode js-ts-mode tsx-ts-mode typescript-ts-mode typescript-mode)
+                 . ("tsgo" "--lsp" "--stdio")))
+  ;; tsgo dynamically registers didChangeConfiguration, which eglot doesn't
+  ;; support (it sends the config on connect anyway). Ignore it silently.
+  (cl-defmethod eglot-register-capability
+    (_server (_method (eql 'workspace/didChangeConfiguration)) _id &rest _params)
+    nil)
+  (cl-defmethod eglot-unregister-capability
+    (_server (_method (eql 'workspace/didChangeConfiguration)) _id &rest _params)
+    nil)
   :hook
   ((js-ts-mode typescript-ts-mode tsx-ts-mode go-ts-mode rust-mode rust-ts-mode c-mode c-ts-mode) . eglot-ensure))
 
