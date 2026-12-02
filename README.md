@@ -9,7 +9,7 @@
 
 * Emacs 30.2 >= compiled with treesitter support.
 * Intall Ioveska font.
-* LSP servers for eglot.
+* LSP servers for eglot (e.g. [ty](https://github.com/astral-sh/ty) for Python).
 
 ## Build Emacs
 

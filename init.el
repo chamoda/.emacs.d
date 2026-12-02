@@ -208,7 +208,7 @@
   ;; Configure C/C++ server
   (add-to-list 'eglot-server-programs '((c-mode c-ts-mode c++-mode c++-ts-mode) . ("clangd")))
   :hook
-  ((python-ts-mode js-ts-mode typescript-ts-mode tsx-ts-mode go-ts-mode rust-mode rust-ts-mode c-mode c-ts-mode) . eglot-ensure))
+  ((js-ts-mode typescript-ts-mode tsx-ts-mode go-ts-mode rust-mode rust-ts-mode c-mode c-ts-mode) . eglot-ensure))
 
 ;; Project management
 (use-package project
@@ -261,6 +261,11 @@
 (use-package pet
   :init
   (add-hook 'python-base-mode-hook 'pet-mode -10))
+
+;; Python LSP via Eglot, using ty
+(use-package eglot-python-preset
+  :custom
+  (eglot-python-preset-lsp-server 'ty))
 
 ;; Jinja template support
 (use-package jinja2-mode)
